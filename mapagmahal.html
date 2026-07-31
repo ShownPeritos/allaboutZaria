@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Room She Once Filled</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #12080c;
+            color: #ffe8ee;
+            font-family: Georgia, "Times New Roman", serif;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           SCROLL PROGRESS
+        ========================= */
+
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(
+                90deg,
+                #ff416c,
+                #ff6b8a,
+                #ff9eb5
+            );
+            z-index: 9999;
+        }
+
+
+        /* =========================
+           FLOATING LIGHTS
+        ========================= */
+
+        .lights {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .light {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ff6b8a;
+            opacity: 0.25;
+            animation: floatLight 10s infinite ease-in-out;
+            box-shadow: 0 0 18px #ff416c;
+        }
+
+        .light:nth-child(1) {
+            left: 10%;
+            top: 25%;
+            animation-delay: 0s;
+        }
+
+        .light:nth-child(2) {
+            left: 80%;
+            top: 18%;
+            animation-delay: 2s;
+        }
+
+        .light:nth-child(3) {
+            left: 65%;
+            top: 70%;
+            animation-delay: 4s;
+        }
+
+        .light:nth-child(4) {
+            left: 25%;
+            top: 80%;
+            animation-delay: 6s;
+        }
+
+        .light:nth-child(5) {
+            left: 48%;
+            top: 45%;
+            animation-delay: 8s;
+        }
+
+        @keyframes floatLight {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.15;
+            }
+
+            50% {
+                transform: translate(30px, -40px) scale(1.8);
+                opacity: 0.4;
+            }
+        }
+
+
+        /* =========================
+           INTRO
+        ========================= */
+
+        .intro {
+            height: 100vh;
+            min-height: 650px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            padding: 30px;
+
+            position: relative;
+            z-index: 1;
+
+            background:
+                radial-gradient(
+                    circle at 50% 45%,
+                    #651f36 0%,
+                    #3b1523 32%,
+                    #211018 65%,
+                    #12080c 100%
+                );
+        }
+
+        .intro::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                radial-gradient(
+                    circle,
+                    transparent 25%,
+                    rgba(0,0,0,0.45) 100%
+                );
+
+            pointer-events: none;
+        }
+
+        .intro-content {
+            max-width: 1000px;
+            position: relative;
+            z-index: 2;
+
+            animation: entrance 1.5s ease forwards;
+        }
+
+        @keyframes entrance {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .museum-name {
+            font-size: 12px;
+            letter-spacing: 6px;
+            color: #ff8fa8;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+
+        .intro h1 {
+            font-size: clamp(55px, 9vw, 100px);
+            font-weight: normal;
+            line-height: 1;
+            margin-bottom: 30px;
+
+            white-space: nowrap;
+
+            text-shadow:
+                0 5px 35px rgba(0,0,0,0.5),
+                0 0 35px rgba(255,65,108,0.12);
+        }
+
+        .intro p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #e8cbd3;
+            font-style: italic;
+        }
+
+        .enter {
+            display: inline-block;
+
+            margin-top: 45px;
+            padding: 16px 38px;
+
+            border: 1px solid #ff5477;
+
+            color: #ffc1cf;
+
+            text-decoration: none;
+
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+
+            transition: 0.4s;
+
+            box-shadow:
+                0 0 0 rgba(255,65,108,0);
+        }
+
+        .enter:hover {
+            background: #ff416c;
+            color: #210b12;
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 12px 35px rgba(255,65,108,0.3);
+        }
+
+
+        /* =========================
+           SCROLL NOTE
+        ========================= */
+
+        .scroll-note {
+            position: absolute;
+
+            bottom: 28px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            color: #d89aaa;
+
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+
+            animation: bounce 2s infinite;
+
+            z-index: 10;
+
+            white-space: nowrap;
+
+            text-shadow:
+                0 2px 12px rgba(0,0,0,0.8);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translate(-50%, 0);
+            }
+
+            50% {
+                transform: translate(-50%, 8px);
+            }
+        }
+
+
+        /* =========================
+           GENERAL
+        ========================= */
+
+        .room {
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 120px 30px;
+
+            position: relative;
+            z-index: 1;
+        }
+
+        .label {
+            color: #ff6f8f;
+
+            font-size: 11px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 50px;
+
+            font-weight: normal;
+
+            margin-bottom: 30px;
+
+            text-shadow:
+                0 0 25px rgba(255,65,108,0.08);
+        }
+
+        .description {
+            color: #d1b8c0;
+
+            line-height: 2;
+
+            max-width: 700px;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           INTRODUCING HER
+        ========================= */
+
+        .introduction {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 70px;
+
+            align-items: center;
+        }
+
+        .portrait {
+            background: #241019;
+
+            padding: 18px;
+
+            border: 1px solid #7f3048;
+
+            box-shadow:
+                0 25px 70px rgba(0,0,0,0.45);
+
+            transition: 0.5s ease;
+        }
+
+        .portrait:hover {
+            transform:
+                translateY(-8px)
+                rotateY(2deg);
+
+            box-shadow:
+                0 30px 80px
+                rgba(255,65,108,0.18);
+        }
+
+        .portrait img {
+            width: 100%;
+
+            display: block;
+
+            max-height: 650px;
+
+            object-fit: cover;
+
+            filter:
+                saturate(1.08)
+                contrast(1.03);
+        }
+
+        .name {
+            font-size: 60px;
+
+            font-weight: normal;
+
+            margin-bottom: 15px;
+        }
+
+        .small-line {
+            width: 70px;
+
+            height: 2px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff416c,
+                    #ff8fa8
+                );
+
+            margin: 25px 0;
+        }
+
+
+        /* =========================
+           HER STORY
+        ========================= */
+
+        .story,
+        .memories,
+        .special,
+        .final {
+            border-top:
+                1px solid #4e1d2d;
+        }
+
+        .story-box {
+            margin-top: 60px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #271019,
+                    #1b0d13
+                );
+
+            border: 1px solid #713047;
+
+            padding: 45px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,0.3);
+        }
+
+        .story-box p {
+            color: #d1b8c0;
+
+            line-height: 2;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =========================
+           MEMORY EXHIBITS
+        ========================= */
+
+        .memory-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+            margin-top: 60px;
+        }
+
+        .memory {
+            min-height: 250px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #29101a,
+                    #1b0d13
+                );
+
+            border: 1px solid #572437;
+
+            padding: 30px;
+
+            transition: 0.4s ease;
+
+            cursor: pointer;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .memory::before {
+            content: "";
+
+            position: absolute;
+
+            width: 100px;
+            height: 100px;
+
+            border-radius: 50%;
+
+            background: #ff416c;
+
+            opacity: 0;
+
+            filter: blur(35px);
+
+            right: -30px;
+            bottom: -30px;
+
+            transition: 0.4s;
+        }
+
+        .memory:hover {
+            transform:
+                translateY(-8px);
+
+            border-color: #ff5477;
+
+            box-shadow:
+                0 15px 40px
+                rgba(255,65,108,0.16);
+        }
+
+        .memory:hover::before {
+            opacity: 0.25;
+        }
+
+        .memory-number {
+            color: #ff6f8f;
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+        }
+
+        .memory h3 {
+            font-size: 24px;
+
+            font-weight: normal;
+
+            margin: 25px 0 15px;
+        }
+
+        .memory p {
+            color: #bfa6ae;
+
+            line-height: 1.8;
+
+            font-size: 14px;
+        }
+
+        .click-hint {
+            margin-top: 20px;
+
+            color: #ff7f99;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+           WHY SHE MATTERED
+        ========================= */
+
+        .special-content {
+            text-align: center;
+
+            max-width: 750px;
+
+            margin: auto;
+        }
+
+        .special-content h2 {
+            font-size: 50px;
+
+            font-weight: normal;
+
+            margin-bottom: 35px;
+        }
+
+        .special-content p {
+            color: #d1b8c0;
+
+            line-height: 2;
+
+            font-size: 17px;
+        }
+
+        .heart {
+            display: inline-block;
+
+            margin-top: 30px;
+
+            color: #ff4f78;
+
+            font-size: 28px;
+
+            animation:
+                heartbeat 1.8s infinite;
+
+            text-shadow:
+                0 0 20px rgba(255,65,108,0.5);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.15);
+            }
+
+            30% {
+                transform: scale(1);
+            }
+        }
+
+
+        /* =========================
+           FINAL ROOM
+        ========================= */
+
+        .final {
+            min-height: 90vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #5c2034 0%,
+                    #32121f 35%,
+                    #12080c 75%
+                );
+        }
+
+        .final-content {
+            max-width: 750px;
+
+            padding: 30px;
+        }
+
+        .final h2 {
+            font-size: 65px;
+
+            font-weight: normal;
+
+            margin-bottom: 35px;
+
+            text-shadow:
+                0 0 30px rgba(255,65,108,0.12);
+        }
+
+        .final p {
+            color: #d6bdc5;
+
+            line-height: 2;
+
+            font-size: 17px;
+
+            font-style: italic;
+        }
+
+        .end {
+            margin-top: 50px;
+
+            color: #ff7895;
+
+            letter-spacing: 5px;
+
+            font-size: 10px;
+        }
+
+        .revisit {
+            margin-top: 35px;
+
+            border: 1px solid #84364f;
+
+            background: transparent;
+
+            color: #ff9ab0;
+
+            padding: 12px 25px;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            transition: 0.3s;
+        }
+
+        .revisit:hover {
+            background: #ff416c;
+
+            color: #210b12;
+
+            box-shadow:
+                0 10px 30px rgba(255,65,108,0.2);
+        }
+
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(12,4,8,0.88);
+
+            backdrop-filter: blur(8px);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 25px;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition: 0.3s ease;
+
+            z-index: 10000;
+        }
+
+        .modal.active {
+            opacity: 1;
+
+            visibility: visible;
+        }
+
+        .modal-content {
+    max-width: 650px;
+    width: 100%;
+
+    max-height: 80vh;
+    overflow-y: auto;
+
+    background: #241a15;
+
+    border: 1px solid #9a6844;
+
+    padding: 45px;
+
+    position: relative;
+
+    transform: translateY(20px);
+
+    transition: 0.3s ease;
+
+    scrollbar-width: thin;
+    scrollbar-color: #d77a86 #241a15;
+}
+
+        .modal.active
+        .modal-content {
+            transform:
+                translateY(0);
+        }
+
+        .close {
+            position: absolute;
+
+            top: 15px;
+
+            right: 20px;
+
+            background: none;
+
+            border: none;
+
+            color: #e7b9c4;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .close:hover {
+            color: #ff5477;
+
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            font-size: 34px;
+
+            font-weight: normal;
+
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            color: #d1b8c0;
+
+            line-height: 1.9;
+        }
+
+
+        /* =========================
+           SCROLL REVEAL
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+
+            transform:
+                translateY(35px);
+
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+
+            padding: 30px;
+
+            color: #805261;
+
+            font-size: 10px;
+
+            letter-spacing: 3px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            .intro {
+                min-height: 600px;
+            }
+
+            .intro h1 {
+                font-size:
+                    clamp(
+                        34px,
+                        8vw,
+                        60px
+                    );
+
+                white-space: normal;
+            }
+
+            .introduction {
+                grid-template-columns: 1fr;
+
+                gap: 40px;
+            }
+
+            .memory-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .name {
+                font-size: 45px;
+            }
+
+            .title {
+                font-size: 40px;
+            }
+
+            .final h2 {
+                font-size: 45px;
+            }
+
+            .story-box {
+                padding: 30px;
+            }
+
+            .modal-content {
+                padding: 35px 25px;
+            }
+
+            .scroll-note {
+                bottom: 20px;
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .intro h1 {
+                font-size: 30px;
+            }
+
+            .museum-name {
+                font-size: 9px;
+
+                letter-spacing: 4px;
+            }
+
+            .intro p {
+                font-size: 15px;
+            }
+
+            .enter {
+                padding: 13px 25px;
+            }
+
+            .scroll-note {
+                bottom: 18px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     PROGRESS BAR
+========================= -->
+
+<div class="progress" id="progress"></div>
+
+
+<!-- =========================
+     FLOATING LIGHTS
+========================= -->
+
+<div class="lights">
+
+    <div class="light"></div>
+
+    <div class="light"></div>
+
+    <div class="light"></div>
+
+    <div class="light"></div>
+
+    <div class="light"></div>
+
+</div>
+
+
+
+<!-- =========================
+     ENTRANCE
+========================= -->
+
+<section class="intro">
+
+    <div class="intro-content">
+
+        <div class="museum-name">
+            An Exhibition About Her
+        </div>
+
+        <h1>
+            The Place She Left in<br>
+            ME
+        </h1>
+
+        <p>
+            Before you walk through these rooms,
+            allow me to introduce you to someone
+            who once meant so much to me.
+        </p>
+
+        <a
+            href="#introduction"
+            class="enter"
+        >
+            Begin Exhibition
+        </a>
+
+    </div>
+
+
+    <!-- SCROLL NOTE IS NOW OUTSIDE THE CONTENT BOX -->
+
+    <div class="scroll-note">
+        ↓ Scroll to explore
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     ROOM 01
+========================= -->
+
+<section
+    class="room reveal"
+    id="introduction"
+>
+
+    <div class="introduction">
+
+
+        <!-- HER PHOTO -->
+
+        <div class="portrait">
+
+            <!-- CHANGE THIS TO HER IMAGE -->
+            <img
+                src="picturezaria.jpg"
+                alt="Her portrait"
+            >
+
+        </div>
+
+
+        <!-- INTRODUCTION -->
+
+        <div>
+
+            <div class="label">
+             Chapter I. Who Is This Lovely Girl?          
+            </div>
+
+            <div class="name">
+               Zaria Maerell Cortes
+            </div>
+
+            <div class="small-line"></div>
+
+            <p class="description">
+
+                This is her.
+
+                <br><br>
+
+                Someone I once had the privilege of
+                knowing, loving, and sharing a part of
+                my life with.
+
+                <br><br>
+
+                To everyone else, she may simply be
+                another person.
+
+                But to me, she was a chapter that
+                became worth remembering.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<section class="room story reveal">
+
+    <div class="label">
+        Chapter II — Her Story
+    </div>
+
+    <h2 class="title">
+        Who Was She?
+    </h2>
+
+    <p class="description">
+
+        If I were to introduce her to someone who
+        never knew her, this is where I would begin.
+
+    </p>
+
+
+    <div class="story-box">
+
+        <p>
+            She was someone who had her own way of
+            making ordinary moments feel special.
+        </p>
+
+        <p>
+            She had her own personality, her own
+            little habits, her own way of talking,
+            laughing, and seeing the world.
+        </p>
+
+        <p>
+            And somewhere along the way, I started
+            noticing those little things more than
+            I probably should have.
+        </p>
+
+        <!-- ADD YOUR OWN STORY HERE -->
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     ROOM 03
+========================= -->
+
+<section class="room memories reveal">
+
+    <div class="label">
+        Chapter III — The Memories
+    </div>
+
+    <h2 class="title">
+        Things I Remember
+    </h2>
+
+    <p class="description">
+
+        A collection of moments that may have looked
+        ordinary at the time, but became important
+        after everything changed.
+
+    </p>
+
+
+    <div class="memory-grid">
+
+
+        <!-- EXHIBIT 01 -->
+
+        <div
+            class="memory"
+            onclick="openMemory(0)"
+        >
+
+            <div class="memory-number">
+                Memory I
+            </div>
+
+            <h3>
+                The First Meeting
+            </h3>
+
+            <p>
+                Drinking milktea together near the Mandaue City Central School
+            </p>
+
+            <div class="click-hint">
+                Click to open exhibit
+            </div>
+
+        </div>
+
+
+
+        <!-- EXHIBIT 02 -->
+
+        <div
+            class="memory"
+            onclick="openMemory(1)"
+        >
+
+            <div class="memory-number">
+                Memory II
+            </div>
+
+            <h3>
+                Our Conversations
+            </h3>
+
+            <p>
+                Write about the conversations, late
+                nights, jokes, or random moments you
+                shared.
+            </p>
+
+            <div class="click-hint">
+                Click to open exhibit
+            </div>
+
+        </div>
+
+
+
+        <!-- EXHIBIT 03 -->
+
+        <div
+            class="memory"
+            onclick="openMemory(2)"
+        >
+
+            <div class="memory-number">
+                Memory III
+            </div>
+
+            <h3>
+                The Little Things
+            </h3>
+
+            <p>
+                The small things about her that you
+                noticed and never really forgot.
+            </p>
+
+            <div class="click-hint">
+                Click to open exhibit
+            </div>
+
+        </div>
+
+
+
+        <!-- EXHIBIT 04 -->
+
+        <div
+            class="memory"
+            onclick="openMemory(3)"
+        >
+
+            <div class="memory-number">
+                Memory IV
+            </div>
+
+            <h3>
+                A Favorite Memory
+            </h3>
+
+            <p>
+                Put your favorite memory together here,
+                like a museum description beside an
+                important artwork.
+            </p>
+
+            <div class="click-hint">
+                Click to open exhibit
+            </div>
+
+        </div>
+
+
+
+        <!-- EXHIBIT 05 -->
+
+        <div
+            class="memory"
+            onclick="openMemory(4)"
+        >
+
+            <div class="memory-number">
+               Memory V
+            </div>
+
+            <h3>
+                What She Taught Me
+            </h3>
+
+            <p>
+                Write about something you learned because
+                of knowing or loving her.
+            </p>
+
+            <div class="click-hint">
+                Click to open exhibit
+            </div>
+
+        </div>
+
+
+
+        <!-- EXHIBIT 06 -->
+
+        <div
+            class="memory"
+            onclick="openMemory(5)"
+        >
+
+            <div class="memory-number">
+                Memory VI
+            </div>
+
+            <h3>
+                What I Miss
+            </h3>
+
+            <p>
+                Not necessarily the person herself,
+                but the little things and moments
+                that disappeared with her.
+            </p>
+
+            <div class="click-hint">
+                Click to open exhibit
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     ROOM 04
+========================= -->
+
+<section class="room special reveal">
+
+    <div class="special-content">
+
+        <div class="label">
+            Room IV — The Reason
+        </div>
+
+        <h2>
+            Why She Mattered
+        </h2>
+
+        <p>
+
+            Out of all the people I could have met,
+            somehow I met her.
+
+            <br><br>
+
+            And for a certain part of my life,
+            she became someone I genuinely cared about.
+
+            <br><br>
+
+            Maybe things didn't end the way I imagined.
+            Maybe life eventually took us in different
+            directions.
+
+            <br><br>
+
+            But that doesn't erase what she meant to me
+            at the time.
+
+        </p>
+
+        <div class="heart">
+            ♡
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FINAL ROOM
+========================= -->
+
+<section class="final reveal">
+
+    <div class="final-content">
+
+        <div class="label">
+            Final Room
+        </div>
+
+        <h2>
+            Until Then
+        </h2>
+
+        <p>
+
+            And this is where the exhibition
+            comes to a quiet pause.
+
+            <br><br>
+
+            Not because she was forgotten,
+            but because some moments are simply
+            meant to be held close.
+
+            <br><br>
+
+            I loved her.
+
+            <br><br>
+
+            And for that reason alone,
+            I think she deserves a place
+            in this little collection of memories.
+
+            <br><br>
+
+            Not as someone I need to explain.
+
+            <br><br>
+
+            Just as someone I still miss.
+
+            <br><br>
+
+            Just someone who became
+            incredibly important to me.
+
+        </p>
+
+
+        <button
+            class="revisit"
+            onclick="window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            })"
+        >
+            Return to Entrance
+        </button>
+
+
+        <div class="end">
+            END OF EXHIBITION
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     MEMORY POPUP
+========================= -->
+
+<div
+    class="modal"
+    id="memoryModal"
+    onclick="closeMemory(event)"
+>
+
+    <div class="modal-content">
+
+        <button
+            class="close"
+            onclick="closeMemory()"
+        >
+            &times;
+        </button>
+
+
+        <div
+            class="label"
+            id="modalNumber"
+        >
+            EXHIBIT
+        </div>
+
+
+        <h2 id="modalTitle">
+            Memory
+        </h2>
+
+
+        <p id="modalText">
+            Your memory goes here.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    THE ROOM SHE ONCE FILLED
+    •
+    A COLLECTION OF MEMORIES
+
+</footer>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+    /* =========================
+       SCROLL PROGRESS
+    ========================= */
+
+    window.addEventListener(
+        "scroll",
+        function () {
+
+            const scrollTop =
+                window.scrollY;
+
+            const documentHeight =
+                document.documentElement
+                    .scrollHeight
+                - window.innerHeight;
+
+            const progress =
+                (scrollTop /
+                documentHeight) * 100;
+
+            document.getElementById(
+                "progress"
+            ).style.width =
+                progress + "%";
+
+        }
+    );
+
+
+
+    /* =========================
+       REVEAL ON SCROLL
+    ========================= */
+
+    const observer =
+        new IntersectionObserver(
+
+            (entries) => {
+
+                entries.forEach(
+                    entry => {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            entry.target
+                                .classList
+                                .add("show");
+
+                        }
+
+                    }
+                );
+
+            },
+
+            {
+                threshold: 0.15
+            }
+
+        );
+
+
+    document
+        .querySelectorAll(".reveal")
+        .forEach(
+            element => {
+
+                observer.observe(
+                    element
+                );
+
+            }
+        );
+
+
+
+    /* =========================
+       MEMORY EXHIBITS
+    ========================= */
+
+    const memories = [
+
+        {
+            number: "Memory I",
+
+            title: "The First Meeting",
+
+            text:
+                "I remember when we had milk tea together after class. You waited for me near the guardhouse, and that was where we had our very first real interaction. We sat together, talked about different things, and had such a lovely conversation. It may have seemed like an ordinary moment to you, but for me, it meant so much more than that.That day was honestly one of the best days of my life. It was the first time I had ever experienced having a real, genuine conversation with a girl I truly liked. I remember being happy, nervous, and excited at the same time, because I finally got to spend time with you and actually talk to you without feeling like I had to hide how much I enjoyed being around you. I still remember how simple everything felt that day. Just sitting there, having milk tea, talking, laughing, and getting to know each other was already enough to make me incredibly happy. I didn't need anything special to happen. Having that moment with you was already something special to me. Looking back now, I realize that I probably didn't understand how important that moment would become. At the time, I just thought it was a really good day. But as time passed, that memory became one of those moments I would always look back on and remember with a smile. It was our first real interaction, our first real conversation, and one of the first moments that made me realize just how much I liked you. And even though so much has happened since then, I'll always remember that day as one of the happiest moments I had with you. "
+        },
+
+
+        {
+            number: "EXHIBIT 02",
+
+            title: "Our Conversations",
+
+            text:
+                "Put your favorite conversations here. The random messages, late-night talks, jokes, or little conversations that you still remember."
+        },
+
+
+        {
+            number: "EXHIBIT 03",
+
+            title: "The Little Things",
+
+            text:
+                "Write about the tiny details you noticed about her — the things she probably never realized you remembered."
+        },
+
+
+        {
+            number: "EXHIBIT 04",
+
+            title: "A Favorite Memory",
+
+            text:
+                "This can be your favorite moment together. Tell the story exactly how you remember it."
+        },
+
+
+        {
+            number: "EXHIBIT 05",
+
+            title: "What She Taught Me",
+
+            text:
+                "Write about the lessons, changes, or parts of yourself that became different because you knew and loved her."
+        },
+
+
+        {
+            number: "EXHIBIT 06",
+
+            title: "What I Miss",
+
+            text:
+                "Write about what you genuinely miss — her presence, conversations, laugh, the little routines, or simply having her around."
+        }
+
+    ];
+
+
+
+    /* =========================
+       OPEN MEMORY
+    ========================= */
+
+    function openMemory(index) {
+
+        const memory =
+            memories[index];
+
+
+        document.getElementById(
+            "modalNumber"
+        ).textContent =
+            memory.number;
+
+
+        document.getElementById(
+            "modalTitle"
+        ).textContent =
+            memory.title;
+
+
+        document.getElementById(
+            "modalText"
+        ).textContent =
+            memory.text;
+
+
+        document.getElementById(
+            "memoryModal"
+        ).classList.add(
+            "active"
+        );
+
+
+        document.body.style.overflow =
+            "hidden";
+
+    }
+
+
+
+    /* =========================
+       CLOSE MEMORY
+    ========================= */
+
+    function closeMemory(event) {
+
+        if (
+            event &&
+            event.target !==
+            document.getElementById(
+                "memoryModal"
+            )
+        ) {
+
+            return;
+
+        }
+
+
+        document.getElementById(
+            "memoryModal"
+        ).classList.remove(
+            "active"
+        );
+
+
+        document.body.style.overflow =
+            "";
+
+    }
+
+
+
+    /* =========================
+       ESCAPE KEY
+    ========================= */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                document.getElementById(
+                    "memoryModal"
+                ).classList.remove(
+                    "active"
+                );
+
+
+                document.body.style.overflow =
+                    "";
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+</html>
